@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
   tts = TextToSpeech(this) { status ->
    if (status == TextToSpeech.SUCCESS) {
     val result = tts?.setLanguage(Locale("ur","PK"))
-    if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) tts?.setLanguage(Locale("ur))
+    if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) tts?.setLanguage(Locale("ur"))
    }
   }
   setContent { PaisayApp(onSpeak = { tts?.speak(it,TextToSpeech.QUEUE_FLUSH,null,"lesson") }, onStop = { tts?.stop() }) }
