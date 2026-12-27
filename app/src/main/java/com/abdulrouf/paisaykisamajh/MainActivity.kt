@@ -10,6 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -52,7 +54,7 @@ fun PaisayApp(onSpeak:(String)->Unit,onStop:()->Unit) {
  val prefs = remember { context.getSharedPreferences("paisay_progress",0) }
  var dark by remember { mutableStateOf(prefs.getBoolean("dark",false)) }
  var selected by remember { mutableIntStateOf(-1) }
- var completed by remember { mutableStateOf(prefs.getStringSet("completed", emptySet())?.toMutableSet() ?: mutableSetOf()) }
+ var completed by remember { mutableStateOf<Set<String>>(prefs.getStringSet("completed", emptySet())?.toSet() ?: emptySet()) }
  var chosen by remember { mutableIntStateOf(-1) }
  var checked by remember { mutableStateOf(false) }
  MaterialTheme(colorScheme = if(dark) darkColorScheme() else lightColorScheme()) {
@@ -103,7 +105,7 @@ fun PaisayApp(onSpeak:(String)->Unit,onStop:()->Unit) {
      if(checked) {
       if(chosen==lesson.answer) {
        Text("Bilkul sahi! Lesson complete ho gaya.")
-       if(completed.add(selected.toString())) prefs.edit().putStringSet("completed",completed.toSet()).apply()
+       if(!completed.contains(selected.toString())) { completed = completed + selected.toString(); prefs.edit().putStringSet("completed", completed).apply() }
       } else Text("Jawab dobara sochain aur phir koshish karein.")
      }
      Spacer(Modifier.height(16.dp))
